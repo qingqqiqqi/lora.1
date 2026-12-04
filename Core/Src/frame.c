@@ -1,16 +1,18 @@
-#include "frame.h"
+#include <stdint.h>
 
-void frame_build(uint8_t *buf, uint8_t key, uint8_t joy_x, uint8_t joy_y)
+void frame_build(uint8_t *buf, uint8_t key,
+                 uint8_t joy_lx, uint8_t joy_ly,
+                 uint8_t joy_rx, uint8_t joy_ry)
 {
     static uint8_t seq = 0;
 
     buf[0] = 0xAA;
     buf[1] = key;
     buf[2] = seq++;
-    buf[3] = joy_x;
-    buf[4] = joy_y;
-    buf[5] = 128;
-    buf[6] = 128;
+    buf[3] = joy_lx;
+    buf[4] = joy_ly;
+    buf[5] = joy_rx;
+    buf[6] = joy_ry;
 
     buf[7] = 0;
 

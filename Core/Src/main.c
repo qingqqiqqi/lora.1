@@ -106,13 +106,15 @@ int main(void)
     {
       last_tick = HAL_GetTick();              //更新上次发送时间
 
-      uint8_t key = key_read();               //读按键
-      uint8_t jx  = joy_to_byte(adc_read_avg(0));   //前后摇杆
-      uint8_t jy  = joy_to_byte(adc_read_avg(1));   //左右摇杆
+      uint8_t key = key_read();                          //读按键
+      uint8_t lx  = joy_to_byte(adc_read_avg(0));        //左摇杆X
+      uint8_t ly  = joy_to_byte(adc_read_avg(1));        //左摇杆Y
+      uint8_t rx  = joy_to_byte(adc_read_avg(5));        //右摇杆X
+      uint8_t ry  = joy_to_byte(adc_read_avg(4));        //右摇杆Y
 
-      frame_build(frame_buf, key, jx, jy);    //组装发送帧
+      frame_build(frame_buf, key, lx, ly, rx, ry);       //组装发送帧
 
-      lora_send(frame_buf, FRAME_LEN);        //发出去
+      lora_send(frame_buf, FRAME_LEN);                   //发出去
     }
 
     /* USER CODE END WHILE */
